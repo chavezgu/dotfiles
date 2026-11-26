@@ -75,6 +75,9 @@
 ;; Tango dark is decent and it's part of emacs
 (load-theme 'tango-dark)
 
+;; Use ripgrep
+(setq xref-search-program 'ripgrep)
+
 ;; tree-sitter
 (setopt treesit-auto-install-grammar 'ask)
 (setopt treesit-enabled-modes '(python-ts-mode c-ts-mode c++-ts-mode rust-ts-mode))
