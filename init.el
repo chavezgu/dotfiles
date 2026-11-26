@@ -105,3 +105,8 @@
 
 (use-package magit
   :ensure t)
+
+;; Managed by package.el: records packages I installed on purpose (not
+;; dependencies).  Needed by `package-autoremove'; don't edit or delete.
+(custom-set-variables
+ '(package-selected-packages '(corfu magit)))
