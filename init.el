@@ -14,8 +14,10 @@
 (when (fboundp 'tool-bar-mode)
   (tool-bar-mode -1))
 
-;; Autoloads and aliases
-(setopt use-short-answers t)
+;; Set sane defaults
+(setopt use-short-answers t
+        fill-column 80
+        indent-tabs-mode nil)
 
 ;; Define variables
 (setq save-interprogram-paste-before-kill t
@@ -26,11 +28,9 @@
       backup-by-copying t
       frame-inhibit-implied-resize t
       uniquify-buffer-name-style 'forward
-      indent-tabs-mode nil
       ediff-window-setup-function 'ediff-setup-windows-plain
       find-file-visit-truename t
       make-backup-files nil
-      fill-column 80
       inhibit-startup-message t)
 
 ;; Finnish keyboard things
@@ -49,8 +49,6 @@
 (global-set-key (kbd "C-r") 'isearch-backward-regexp)
 (global-set-key (kbd "C-M-s") 'isearch-forward)
 (global-set-key (kbd "C-M-r") 'isearch-backward)
-(global-set-key (kbd "C-x C-k") 'kill-region)
-(global-set-key (kbd "C-c C-k") 'kill-region)
 (global-set-key (kbd "M-o") 'other-window)
 (global-set-key (kbd "M-å") 'rotate-windows)
 
@@ -64,10 +62,6 @@
 ;; Disabled: enchant-2 needs AUR deps, and I rarely write Finnish. Revisit if that changes.
 ;; (setq ispell-program-name "enchant-2")
 ;; (setq ispell-dictionary "fi")
-
-;; Let's have this back:
-(custom-set-faces
- '(default ((t (:family "Cascadia Mono" :foundry "unknown" :slant normal :weight normal :height 140 :width normal)))))
 
 ;; Some weird compilation thing, that should be part of emacs
 (add-hook 'compilation-filter-hook 'ansi-color-compilation-filter)
